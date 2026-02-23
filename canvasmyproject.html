@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome 2026 ✨</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  canvas {
+    background: radial-gradient(circle at top, #0a2540, #021024);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+    border-radius: 24px;
+  }
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas" width="650" height="360"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+// Floating text animation
+let textY = 185;
+let direction = 1;
+
+// Gradient bubbles
+const bubbles = Array.from({ length: 18 }, () => ({
+  x: Math.random() * canvas.width,
+  y: canvas.height + Math.random() * 300,
+  radius: Math.random() * 14 + 6,
+  speed: Math.random() * 0.6 + 0.4,
+  glow: Math.random() * 8 + 6
+}));
+
+// Light particles
+const particles = Array.from({ length: 25 }, () => ({
+  x: Math.random() * canvas.width,
+  y: Math.random() * canvas.height,
+  r: Math.random() * 2 + 1,
+  speed: Math.random() * 0.3 + 0.2
+}));
+
+function drawBackground() {
+  // Main vertical gradient
+  const gradient = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  gradient.addColorStop(0, "#1d3557");   // Deep blue
+  gradient.addColorStop(0.5, "#457b9d"); // Soft sky blue
+  gradient.addColorStop(1, "#a8dadc");   // Light aqua
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Aurora glow overlay
+  ctx.globalAlpha = 0.15;
+  ctx.beginPath();
+  ctx.ellipse(
+    canvas.width / 2,
+    canvas.height / 2,
+    canvas.width / 1.5,
+    canvas.height / 3,
+    0,
+    0,
+    Math.PI * 2
+  );
+  ctx.fillStyle = "#f1faee";
+  ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+
+function drawBubbles() {
+  bubbles.forEach(b => {
+    ctx.beginPath();
+    ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.12)";
+    ctx.shadowColor = "rgba(173,216,230,0.5)";
+    ctx.shadowBlur = b.glow;
+    ctx.fill();
+
+    b.y -= b.speed;
+    if (b.y < -30) {
+      b.y = canvas.height + 50;
+      b.x = Math.random() * canvas.width;
+    }
+  });
+}
+
+function drawParticles() {
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(255,255,255,0.4)";
+    ctx.fill();
+
+    p.y -= p.speed;
+    if (p.y < 0) p.y = canvas.height;
+  });
+}
+
+function drawText() {
+  ctx.textAlign = "center";
+  ctx.shadowColor = "rgba(255,105,180,0.6)";
+  ctx.shadowBlur = 20;
+
+  // Main Heading
+  ctx.font = "700 38px 'Playfair Display'";
+  ctx.fillStyle = "#ffafcc";
+  ctx.fillText("Hello 2026 ✨", canvas.width / 2, textY);
+
+  // Subtitle
+  ctx.font = "400 18px 'Poppins'";
+  ctx.fillStyle = "#caf0f8";
+  ctx.fillText("New dreams. New energy. New beginnings.", canvas.width / 2, textY + 42);
+
+  ctx.shadowBlur = 0;
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawBackground();
+  drawParticles();
+  drawBubbles();
+  drawText();
+
+  textY += 0.25 * direction;
+  if (textY > 192 || textY < 175) direction *= -1;
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
